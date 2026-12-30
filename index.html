@@ -1,0 +1,1096 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy New Year & Happy Anniversary</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Romantic Serif + Clean Sans + Dosis (for I Love You heart) + Thai support -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Dosis:wght@500;600&family=Noto+Sans+Thai:wght@300;400;500;600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            blush: '#fff0f5',
+            rosegold: '#e8b4b8',
+            champagne: '#f3d286',
+            dustyrose: '#d86c8c',
+            velvet: '#4a0e2e',
+            burgundy: '#240718',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', '"Noto Sans Thai"', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Base deep velvet magenta/burgundy night-sky background */
+    body {
+      background: radial-gradient(circle at 20% 15%, #661742 0%, #3d0a26 38%, #240718 75%, #16030e 100%);
+      color: #fff0f5;
+      font-family: 'Plus Jakarta Sans', 'Noto Sans Thai', sans-serif;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* Animated shimmering rose-gold text gradient */
+    .shimmer-text {
+      background: linear-gradient(
+        110deg,
+        #fff0f5 15%,
+        #f8c6d8 32%,
+        #f3d286 48%,
+        #e8b4b8 64%,
+        #fff0f5 85%
+      );
+      background-size: 220% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: shimmer 5.5s linear infinite;
+    }
+
+    @keyframes shimmer {
+      to { background-position: 220% center; }
+    }
+
+    /* Glassmorphism luxury card */
+    .glass-card {
+      background: linear-gradient(135deg, rgba(255, 240, 245, 0.10), rgba(74, 14, 46, 0.42));
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(232, 180, 184, 0.35);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45), 0 0 25px rgba(216, 108, 140, 0.18), inset 0 1px 0 rgba(255, 240, 245, 0.25);
+    }
+
+    .glass-btn {
+      background: linear-gradient(135deg, #e05c84 0%, #c03b6b 50%, #a12957 100%);
+      border: 1px solid rgba(243, 210, 134, 0.65);
+      box-shadow: 0 10px 30px rgba(216, 108, 140, 0.45), 0 0 20px rgba(243, 210, 134, 0.25);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+    }
+
+    .glass-btn:hover {
+      transform: translateY(-2px) scale(1.03);
+      box-shadow: 0 15px 38px rgba(216, 108, 140, 0.65), 0 0 30px rgba(243, 210, 134, 0.45);
+      filter: brightness(1.08);
+    }
+
+    .glass-btn:active {
+      transform: translateY(0) scale(0.98);
+    }
+
+    /* Floating hearts / petals animation */
+    .floating-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 2;
+      overflow: hidden;
+    }
+
+    .petal {
+      position: absolute;
+      bottom: -40px;
+      opacity: 0;
+      animation: floatUp linear infinite;
+      filter: drop-shadow(0 0 8px rgba(248, 198, 216, 0.5));
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) translateX(0) rotate(0deg) scale(0.7);
+        opacity: 0;
+      }
+      15% { opacity: 0.7; }
+      85% { opacity: 0.55; }
+      100% {
+        transform: translateY(-115vh) translateX(var(--drift, 40px)) rotate(360deg) scale(1.1);
+        opacity: 0;
+      }
+    }
+
+    /* Fireworks canvas fixed behind content */
+    #fxCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    /* 3D Rotating Carousel Scene */
+    .carousel-scene {
+      perspective: 1300px;
+      perspective-origin: 50% 48%;
+      width: 100%;
+      height: 410px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      cursor: grab;
+      user-select: none;
+      touch-action: pan-y;
+    }
+
+    .carousel-scene:active {
+      cursor: grabbing;
+    }
+
+    .carousel-ring {
+      position: relative;
+      width: 190px;
+      height: 260px;
+      transform-style: preserve-3d;
+      transition: transform 0.12s linear;
+    }
+
+    .carousel-item {
+      position: absolute;
+      inset: 0;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 2px solid rgba(232, 180, 184, 0.72);
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.55), 0 0 20px rgba(216, 108, 140, 0.35);
+      background: #2c081c;
+      backface-visibility: visible;
+      transition: box-shadow 0.3s ease, border-color 0.3s ease;
+    }
+
+    .carousel-item:hover {
+      border-color: #f3d286;
+      box-shadow: 0 22px 44px rgba(0, 0, 0, 0.7), 0 0 30px rgba(243, 210, 134, 0.55);
+    }
+
+    .carousel-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      pointer-events: none;
+      display: block;
+    }
+
+    @media (max-width: 640px) {
+      .carousel-scene {
+        height: 320px;
+        perspective: 950px;
+      }
+      .carousel-ring {
+        width: 140px;
+        height: 195px;
+      }
+    }
+
+    /* Love Letter Envelope unfolding animation */
+    .envelope-content {
+      max-height: 0;
+      opacity: 0;
+      overflow: hidden;
+      transition: max-height 0.9s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.7s ease, padding 0.7s ease;
+    }
+
+    .envelope-card.open .envelope-content {
+      max-height: 1100px;
+      opacity: 1;
+    }
+
+    .envelope-card.open .wax-seal {
+      transform: scale(0.9) rotate(12deg);
+      opacity: 0.35;
+    }
+
+    .wax-seal {
+      transition: transform 0.5s ease, opacity 0.5s ease;
+    }
+
+    /* =====================================================================
+     * I LOVE YOU HEART BACKGROUND LAYER (Centered Fixed Background)
+     * ===================================================================== */
+    .love-heart-wrapper {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.45;
+      overflow: hidden;
+    }
+
+    #ui {
+      position: relative;
+      width: 450px;
+      height: 450px;
+      flex-shrink: 0;
+    }
+
+    #ui .love {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      margin: -225px 0 0 -225px;
+    }
+
+    #ui .love:last-child .love_word {
+      color: #fff;
+      font-size: 2rem;
+      text-shadow: 0 0 10px #ea80b0;
+    }
+
+    #ui .love_word {
+      color: #ea80b0;
+      font-size: 1.4rem;
+      transform: translateY(-100%) rotateZ(-30deg);
+      font-family: "Dosis", sans-serif;
+      text-shadow: 0 0 10px #fff;
+      letter-spacing: 2px;
+      white-space: nowrap;
+    }
+
+    #ui .love_horizontal {
+      animation: horizontal 10000ms infinite alternate ease-in-out;
+    }
+
+    #ui .love_vertical {
+      animation: vertical 20000ms infinite linear;
+    }
+
+    @keyframes horizontal {
+      from {
+        transform: translateX(0px);
+      }
+      to {
+        transform: translateX(450px);
+      }
+    }
+
+    @keyframes vertical {
+      0% { transform: translateY(180px); }
+      10% { transform: translateY(45px); }
+      15% { transform: translateY(4.5px); }
+      18% { transform: translateY(0px); }
+      20% { transform: translateY(4.5px); }
+      22% { transform: translateY(34.61538px); }
+      24% { transform: translateY(64.28571px); }
+      25% { transform: translateY(112.5px); }
+      26% { transform: translateY(64.28571px); }
+      28% { transform: translateY(34.61538px); }
+      30% { transform: translateY(4.5px); }
+      32% { transform: translateY(0px); }
+      35% { transform: translateY(4.5px); }
+      40% { transform: translateY(45px); }
+      50% { transform: translateY(180px); }
+      71% { transform: translateY(428.57143px); }
+      72.5% { transform: translateY(441.17647px); }
+      75% { transform: translateY(450px); }
+      77.5% { transform: translateY(441.17647px); }
+      79% { transform: translateY(428.57143px); }
+      100% { transform: translateY(180px); }
+    }
+
+    @media (max-width: 640px) {
+      #ui {
+        transform: scale(0.72);
+        transform-origin: center center;
+      }
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #1b0411;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(#d86c8c, #e8b4b8);
+      border-radius: 999px;
+    }
+  </style>
+</head>
+<body class="relative selection:bg-pink-400/40 selection:text-white">
+
+  <!-- I Love You Heart Background Layer (Centered Fixed Background) -->
+  <div class="love-heart-wrapper" aria-hidden="true">
+    <div id="ui">
+      <!-- Populated with 100 animated "I Love You" elements via JS -->
+    </div>
+  </div>
+
+  <!-- Interactive Fireworks & Golden Sparkles Canvas -->
+  <canvas id="fxCanvas"></canvas>
+
+  <!-- Floating Delicate Hearts & Petals Layer -->
+  <div id="floatingLayer" class="floating-layer"></div>
+
+  <!-- Fixed Top Controls Bar (Music Toggle + Customize/Photo Manager) -->
+  <header class="fixed top-0 left-0 right-0 z-40 px-4 py-3 md:px-8 flex items-center justify-between pointer-events-none">
+    <div class="pointer-events-auto flex items-center gap-2 glass-card rounded-full px-4 py-2">
+      <span class="inline-block w-2.5 h-2.5 rounded-full bg-pink-400 animate-pulse"></span>
+      <span class="text-xs sm:text-sm font-medium tracking-wide text-blush/90">
+        ไอ้หมู <span id="headerNickname" class="text-champagne font-semibold">อ้วน</span>
+      </span>
+    </div>
+
+    <div class="pointer-events-auto flex items-center gap-2 sm:gap-3">
+      <button
+        id="musicToggleBtn"
+        type="button"
+        class="glass-card rounded-full px-3.5 py-2 text-xs sm:text-sm text-blush flex items-center gap-2 hover:border-champagne/70 transition cursor-pointer"
+        title="Toggle Music Box Melody"
+      >
+        <svg id="musicIconOff" class="w-4 h-4 text-rosegold" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2z"/>
+        </svg>
+        <span id="musicLabel" class="hidden sm:inline"></span>
+      </button>
+
+      <button
+        id="openManagerBtn"
+        type="button"
+        class="glass-card rounded-full px-3.5 py-2 text-xs sm:text-sm text-blush flex items-center gap-2 hover:border-champagne/70 transition cursor-pointer"
+      >
+        <svg class="w-4 h-4 text-champagne" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+        </svg>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="relative z-10">
+
+    <!-- 1. HERO SECTION -->
+    <section id="hero" class="min-h-screen flex flex-col items-center justify-center text-center px-4 pt-24 pb-16">
+      <div class="max-w-4xl mx-auto">
+        <p class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass-card text-xs sm:text-sm tracking-[0.22em] uppercase text-rosegold mb-6">
+          <span>✦</span>
+          <span>New Year 2027 & Our Anniversary</span>
+          <span>✦</span>
+        </p>
+
+        <h1 class="font-serif font-bold text-5xl sm:text-6xl md:text-7xl lg:text-8xl leading-[1.06] shimmer-text drop-shadow-[0_10px_30px_rgba(216,108,140,0.45)]">
+          Happy New Year<br />&amp; Happy Anniversary
+        </h1>
+
+        <p class="mt-6 text-base sm:text-lg md:text-xl text-blush/90 max-w-2xl mx-auto font-light leading-relaxed">
+          <span id="heroNickname" class="text-champagne font-semibold"></span>
+        </p>
+
+        <!-- Live Milestone Counter -->
+        <div class="mt-10 grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 max-w-2xl mx-auto">
+          <div class="glass-card rounded-2xl p-4 sm:p-5">
+            <div id="countDays" class="font-serif text-3xl sm:text-4xl font-bold text-champagne">0</div>
+            <div class="text-[11px] sm:text-xs uppercase tracking-widest text-rosegold mt-1">Days Together</div>
+          </div>
+          <div class="glass-card rounded-2xl p-4 sm:p-5">
+            <div id="countHours" class="font-serif text-3xl sm:text-4xl font-bold text-blush">0</div>
+            <div class="text-[11px] sm:text-xs uppercase tracking-widest text-rosegold mt-1">Hours</div>
+          </div>
+          <div class="glass-card rounded-2xl p-4 sm:p-5">
+            <div id="countMinutes" class="font-serif text-3xl sm:text-4xl font-bold text-blush">0</div>
+            <div class="text-[11px] sm:text-xs uppercase tracking-widest text-rosegold mt-1">Minutes</div>
+          </div>
+          <div class="glass-card rounded-2xl p-4 sm:p-5">
+            <div id="countSeconds" class="font-serif text-3xl sm:text-4xl font-bold text-pink-300">0</div>
+            <div class="text-[11px] sm:text-xs uppercase tracking-widest text-rosegold mt-1">Seconds</div>
+          </div>
+        </div>
+
+        <!-- Grand Celebrate CTA -->
+        <div class="mt-10 flex flex-wrap items-center justify-center gap-4">
+          <button
+            id="celebrateBtn"
+            type="button"
+            class="glass-btn rounded-full px-8 py-4 text-sm sm:text-base font-semibold tracking-wide text-white flex items-center gap-2.5 cursor-pointer"
+          >
+            <span>Open Your Gift &amp; Celebrate</span>
+            <span class="text-lg">🎆</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. ROTATING 3D PHOTO CAROUSEL -->
+    <section id="memories" class="py-20 px-4 relative">
+      <div class="max-w-6xl mx-auto text-center">
+        <p class="text-sm sm:text-base text-blush/80 max-w-xl mx-auto mb-8">
+          <strong class="text-champagne">Photos &amp; Customize</strong> button above!
+        </p>
+
+        <!-- 3D Carousel Stage -->
+        <div id="carouselScene" class="carousel-scene my-6">
+          <div id="carouselRing" class="carousel-ring">
+            <!-- Dynamically populated by JS (12 default cards, up to 15) -->
+          </div>
+        </div>
+
+        <!-- Carousel Controls -->
+        <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
+          <button id="prevSlideBtn" type="button" class="glass-card rounded-full px-5 py-2.5 text-sm text-blush hover:border-champagne transition cursor-pointer flex items-center gap-1.5">
+            <span>←</span> Prev
+          </button>
+          <button id="toggleSpinBtn" type="button" class="glass-card rounded-full px-5 py-2.5 text-sm text-champagne hover:border-champagne transition cursor-pointer">
+            Pause Rotation
+          </button>
+          <button id="nextSlideBtn" type="button" class="glass-card rounded-full px-5 py-2.5 text-sm text-blush hover:border-champagne transition cursor-pointer flex items-center gap-1.5">
+            Next <span>→</span>
+          </button>
+        </div>
+
+        <p class="mt-4 text-xs text-rosegold/75">
+          Showing <span id="photoCountLabel">12</span> treasured moments
+        </p>
+      </div>
+    </section>
+
+    <!-- 3. LOVE LETTER ENVELOPE SECTION -->
+    <section id="letter" class="py-20 px-4">
+      <div class="max-w-3xl mx-auto">
+        <div class="text-center mb-10">
+          <p class="text-xs sm:text-sm uppercase tracking-[0.25em] text-champagne mb-3">From My Heart</p>
+          <h2 class="font-serif text-4xl sm:text-5xl font-bold shimmer-text">A Letter Just For You</h2>
+        </div>
+
+        <div id="envelopeCard" class="envelope-card glass-card rounded-3xl p-6 sm:p-10 text-center cursor-pointer transition hover:border-champagne/70">
+          <div class="flex flex-col items-center justify-center">
+            <div class="wax-seal w-16 h-16 sm:w-20 sm:h-20 rounded-full flex items-center justify-center text-3xl mb-4 shadow-[0_0_25px_rgba(216,108,140,0.65)]" style="background: radial-gradient(circle at 30% 30%, #f59bb6, #a32652);">
+              💌
+            </div>
+            <h3 id="envelopePrompt" class="font-serif text-2xl sm:text-3xl text-blush">
+              สุขสันต์วันครบรอบสุขสันต์วันปีใหม่นะคับอ้วน
+            </h3>
+            <p class="text-xs uppercase tracking-[0.2em] text-rosegold mt-2">รักอ้วนนะคับ</p>
+          </div>
+
+          <div class="envelope-content text-left mt-6 pt-6 border-t border-rosegold/25 space-y-4 text-blush/90 leading-relaxed text-base sm:text-lg font-light">
+            <p class="font-serif italic text-2xl text-champagne">ไอ้หมู <span id="letterNickname">อ้วน</span>,</p>
+            <p>
+              อ้วนฟิล์มรู้สึกมากเลยที่มีอ้สนเข้ามาในปีนี้อ้วนเป็นขอขวัญให้ฟิล์มคอยอยู่กับฟิล์มมาตลอด 9 เดือน อาจจะมีทะเลาะกันบ้างงอนกันบ้างแต่อ้นก็ไม่ไปไหนช่วงที่ฟิล์มเป็นทหารเจอเรื่องแย่ๆมาอ้วนก็คอยให้กำลังใจตลอด
+            </p>
+            <p>
+              จนฟิล์มเป็นนักเรียนนายสิบอ้วนก็ยังอยู่ ฟิล์มขอบคุณนะที่ยังรอฟิล์มจนถึงวันนี้พอจบติดยศฟิล์มจะทำตามสัญญาที่บอกอ้วนไว้นะอ้วนก็อย่าพึ่งไปไหนนะอยู่รอฟิล์มจนจบเลยนะ
+            </p>
+            <p>
+              ถึงปีนี้เราจะเจอเรื่องแย่ๆมาแต่เราก็ผ่านมันมาได้ฟิล์มก็ขอให้อ้วนอยู่กับฟิล์มไปตลอดเลยนะฟิล์มสัญญาว่าจะไปทิ้งงอ้วนแน่นอนเพราะอ้วนก็รอฟิล์มได้ ฟิล์มรักิ้วนนะคับ
+            </p>
+            <p class="pt-4 font-serif italic text-2xl text-right text-rosegold">
+              รักนะไอ้หมู<br />
+              <span class="text-champagne">Always &amp; Always ♥</span>
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 px-4 text-center border-t border-rosegold/15">
+      <p class="font-serif italic text-2xl text-rosegold">Made with love for <span id="footerNickname" class="text-champagne">อ้วน</span></p>
+      <p class="text-xs text-blush/60 mt-2 tracking-widest uppercase">Happy New Year 2027 &amp; Happy Anniversary</p>
+    </footer>
+  </main>
+
+  <!-- LIGHTBOX MODAL (View enlarged photo + caption) -->
+  <div id="lightboxModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+    <div class="relative max-w-xl w-full glass-card rounded-3xl overflow-hidden shadow-2xl">
+      <button id="closeLightboxBtn" type="button" class="absolute top-3 right-3 z-10 w-10 h-10 rounded-full bg-black/50 border border-rosegold/50 text-white flex items-center justify-center hover:bg-pink-600 transition cursor-pointer">
+        ✕
+      </button>
+      <div class="aspect-[4/3] w-full bg-burgundy overflow-hidden">
+        <img id="lightboxImg" src="" alt="Memory" class="w-full h-full object-cover" />
+      </div>
+      <div class="p-6 text-center">
+        <p id="lightboxDate" class="text-xs uppercase tracking-[0.22em] text-champagne mb-1"></p>
+        <h3 id="lightboxTitle" class="font-serif text-3xl text-blush mb-2"></h3>
+        <p id="lightboxCaption" class="text-sm sm:text-base text-blush/85 font-light"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- PHOTO MANAGER & CUSTOMIZE DRAWER -->
+  <div id="managerModal" class="fixed inset-0 z-50 hidden items-center justify-end bg-black/70 backdrop-blur-sm">
+    <div class="w-full max-w-md h-full glass-card border-l border-rosegold/40 p-6 overflow-y-auto flex flex-col">
+      <div class="flex items-center justify-between mb-6 pb-4 border-b border-rosegold/25">
+        <div>
+          <h3 class="font-serif text-2xl font-bold text-champagne">Photos &amp; Customize</h3>
+          <p class="text-xs text-blush/70">Personalize instantly in your browser</p>
+        </div>
+        <button id="closeManagerBtn" type="button" class="w-9 h-9 rounded-full bg-white/10 hover:bg-pink-500/40 text-white flex items-center justify-center transition cursor-pointer">✕</button>
+      </div>
+
+      <!-- Customize Partner Name & Start Date -->
+      <div class="space-y-4 mb-6">
+        <div>
+          <label class="block text-xs uppercase tracking-wider text-rosegold mb-1.5">Partner Nickname</label>
+          <input id="nicknameInput" type="text" value="อ้วน" class="w-full rounded-xl bg-burgundy/70 border border-rosegold/40 px-4 py-2.5 text-sm text-blush focus:outline-none focus:border-champagne" />
+        </div>
+        <div>
+          <label class="block text-xs uppercase tracking-wider text-rosegold mb-1.5">Anniversary Start Date</label>
+          <input id="startDateInput" type="date" value="2026-03-25" class="w-full rounded-xl bg-burgundy/70 border border-rosegold/40 px-4 py-2.5 text-sm text-blush focus:outline-none focus:border-champagne" />
+        </div>
+      </div>
+
+      <!-- Upload Local Photos -->
+      <div class="mb-6">
+        <label class="block text-xs uppercase tracking-wider text-rosegold mb-2">Upload Your Photos (Up to 15)</label>
+        <label class="flex flex-col items-center justify-center w-full h-28 border-2 border-dashed border-rosegold/50 rounded-2xl cursor-pointer bg-white/5 hover:bg-white/10 transition text-center px-4">
+          <span class="text-2xl mb-1">📸</span>
+          <span class="text-xs text-blush font-medium">Click to select 1–15 photos from your device</span>
+          <span class="text-[11px] text-rosegold/75 mt-0.5">Previewed locally — nothing is uploaded anywhere</span>
+          <input id="photoUploadInput" type="file" accept="image/*" multiple class="hidden" />
+        </label>
+      </div>
+
+      <!-- Photo List -->
+      <div class="flex-1">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-xs uppercase tracking-wider text-rosegold">Carousel Photos (<span id="managerCount">12</span>/15)</span>
+          <button id="resetPhotosBtn" type="button" class="text-[11px] text-champagne hover:underline cursor-pointer">Reset Defaults</button>
+        </div>
+        <div id="photoManagerList" class="space-y-2.5">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] hidden glass-card rounded-full px-5 py-2.5 text-xs sm:text-sm text-champagne shadow-xl"></div>
+
+  <script>
+    /*************************************************************************
+     * 1. DEFAULT ROMANTIC MEMORY CARDS (Unchanged paths & captions)
+     *************************************************************************/
+    const defaultPhotos = [
+      { title: 'First Spark', date: 'Memory 01', caption: 'The very first moment that made my heart skip a beat.', src: '1.jpg' },
+      { title: 'Coffee & Smiles', date: 'Memory 02', caption: 'Our favorite quiet afternoon talking for hours over sweet drinks.', src: '2.jpg' },
+      { title: 'Sunset Walk', date: 'Memory 03', caption: 'Pink skies, warm breeze, and your hand resting gently in mine.', src: '3.jpg' },
+      { title: 'Late Night Talks', date: 'Memory 14', caption: 'Staying up way past midnight laughing at everything.', src: '14.jpg' },
+      { title: 'Favorite Meal', date: 'Memory 05', caption: 'Good food always tastes ten times better with you.', src: '5.jpg' },
+      { title: 'Warmest Hug', date: 'Memory 06', caption: 'No matter how busy the day is, your hug fixes everything.', src: '6.jpg' },
+      { title: 'Little Adventure', date: 'Memory 07', caption: 'Exploring new places and getting happily lost together.', src: '7.jpg' },
+      { title: 'Golden Hour', date: 'Memory 08', caption: 'Every photo looks like a movie scene when you smile.', src: '8.jpg' },
+      { title: 'Cozy Evening', date: 'Memory 09', caption: 'Movies, blankets, and doing absolutely nothing together.', src: '9.jpg' },
+      { title: 'Celebrations', date: 'Memory 10', caption: 'Raising a toast to every small win and big dream.', src: '10.jpg' },
+      { title: 'Forever Wish', date: 'Memory 11', caption: 'If I could wish on every star, I would still choose you.', src: '11.jpg' },
+      { title: 'Hello 2027', date: 'Memory 12', caption: 'Happy New Year & Happy Anniversary, my dearest อ้วน!', src: '12.jpg' }
+    ];
+
+    let photos = defaultPhotos.map(p => ({ ...p }));
+
+    /*************************************************************************
+     * 2. TOAST HELPER
+     *************************************************************************/
+    let toastTimer = null;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.add('hidden'), 2800);
+    }
+
+    /*************************************************************************
+     * 3. FLOATING PETALS & HEARTS
+     *************************************************************************/
+    function initFloatingPetals() {
+      const layer = document.getElementById('floatingLayer');
+      const symbols = ['♡', '✿', '✦', '♥', '🌸'];
+      const count = 22;
+      for (let i = 0; i < count; i++) {
+        const el = document.createElement('span');
+        el.className = 'petal';
+        el.textContent = symbols[i % symbols.length];
+        el.style.left = Math.random() * 100 + 'vw';
+        el.style.fontSize = (12 + Math.random() * 16) + 'px';
+        el.style.color = i % 3 === 0 ? '#f3d286' : (i % 2 === 0 ? '#f9c6d4' : '#e8b4b8');
+        el.style.animationDuration = (12 + Math.random() * 14) + 's';
+        el.style.animationDelay = (-Math.random() * 20) + 's';
+        el.style.setProperty('--drift', (Math.random() * 100 - 50) + 'px');
+        layer.appendChild(el);
+      }
+    }
+
+    /*************************************************************************
+     * 4. I LOVE YOU HEART ANIMATION GENERATOR (100 words, exact delays)
+     *************************************************************************/
+    function initLoveHeart() {
+      const ui = document.getElementById('ui');
+      const total = 100;
+      const frag = document.createDocumentFragment();
+      for (let i = 1; i <= total; i++) {
+        const delay = -(i * 300) + 'ms';
+        const love = document.createElement('div');
+        love.className = 'love';
+
+        const h = document.createElement('div');
+        h.className = 'love_horizontal';
+        h.style.animationDelay = delay;
+
+        const v = document.createElement('div');
+        v.className = 'love_vertical';
+        v.style.animationDelay = delay;
+
+        const w = document.createElement('div');
+        w.className = 'love_word';
+        w.textContent = i === total ? '' : 'I Love You';
+
+        v.appendChild(w);
+        h.appendChild(v);
+        love.appendChild(h);
+        frag.appendChild(love);
+      }
+      ui.appendChild(frag);
+    }
+
+    /*************************************************************************
+     * 5. INTERACTIVE FIREWORKS & GOLDEN SPARKLES CANVAS
+     *************************************************************************/
+    const canvas = document.getElementById('fxCanvas');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+    let sparkles = [];
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    function initSparkles() {
+      sparkles = [];
+      const count = Math.min(70, Math.floor(window.innerWidth / 22));
+      for (let i = 0; i < count; i++) {
+        sparkles.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          r: Math.random() * 2 + 0.6,
+          alpha: Math.random(),
+          da: (Math.random() * 0.015 + 0.005) * (Math.random() < 0.5 ? 1 : -1),
+          color: Math.random() < 0.45 ? '#f3d286' : '#f9c6d4'
+        });
+      }
+    }
+    initSparkles();
+
+    const fireworkColors = ['#ff85b3', '#f9c6d4', '#f3d286', '#e8b4b8', '#ff5e99', '#fff0f5'];
+    function launchFirework(x, y, intensity = 52) {
+      const baseColor = fireworkColors[Math.floor(Math.random() * fireworkColors.length)];
+      for (let i = 0; i < intensity; i++) {
+        const angle = (Math.PI * 2 * i) / intensity + (Math.random() - 0.5) * 0.25;
+        const speed = Math.random() * 4.8 + 1.6;
+        particles.push({
+          x,
+          y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          alpha: 1,
+          decay: Math.random() * 0.016 + 0.01,
+          size: Math.random() * 2.6 + 1.2,
+          color: i % 3 === 0 ? '#f3d286' : baseColor
+        });
+      }
+    }
+
+    function launchCelebrationBurst() {
+      for (let i = 0; i < 6; i++) {
+        setTimeout(() => {
+          const x = canvas.width * (0.15 + Math.random() * 0.7);
+          const y = canvas.height * (0.14 + Math.random() * 0.45);
+          launchFirework(x, y, 68);
+        }, i * 240);
+      }
+    }
+
+    setInterval(() => {
+      if (document.visibilityState === 'visible') {
+        const x = canvas.width * (0.12 + Math.random() * 0.76);
+        const y = canvas.height * (0.10 + Math.random() * 0.42);
+        launchFirework(x, y, 42);
+      }
+    }, 2800);
+
+    document.addEventListener('pointerdown', (e) => {
+      if (e.target.closest('button, input, label, #carouselScene, #lightboxModal > div, #managerModal > div')) return;
+      launchFirework(e.clientX, e.clientY, 48);
+    });
+
+    function animateFX() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      for (const s of sparkles) {
+        s.alpha += s.da;
+        if (s.alpha <= 0.1 || s.alpha >= 0.95) s.da *= -1;
+        ctx.save();
+        ctx.globalAlpha = s.alpha;
+        ctx.fillStyle = s.color;
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.045;
+        p.vx *= 0.985;
+        p.alpha -= p.decay;
+        if (p.alpha <= 0) {
+          particles.splice(i, 1);
+          continue;
+        }
+        ctx.save();
+        ctx.globalAlpha = p.alpha;
+        ctx.fillStyle = p.color;
+        ctx.shadowBlur = 10;
+        ctx.shadowColor = p.color;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      requestAnimationFrame(animateFX);
+    }
+
+    /*************************************************************************
+     * 6. LIVE TIME-TOGETHER COUNTER
+     *************************************************************************/
+    let startDateStr = '2026-03-25';
+    function updateCounter() {
+      const start = new Date(startDateStr + 'T00:00:00');
+      const now = new Date();
+      let diff = Math.max(0, now - start);
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      diff -= days * (1000 * 60 * 60 * 24);
+      const hours = Math.floor(diff / (1000 * 60 * 60));
+      diff -= hours * (1000 * 60 * 60);
+      const minutes = Math.floor(diff / (1000 * 60));
+      diff -= minutes * (1000 * 60);
+      const seconds = Math.floor(diff / 1000);
+
+      document.getElementById('countDays').textContent = days.toLocaleString();
+      document.getElementById('countHours').textContent = String(hours).padStart(2, '0');
+      document.getElementById('countMinutes').textContent = String(minutes).padStart(2, '0');
+      document.getElementById('countSeconds').textContent = String(seconds).padStart(2, '0');
+    }
+    setInterval(updateCounter, 1000);
+    updateCounter();
+
+    /*************************************************************************
+     * 7. 3D ROTATING PHOTO CAROUSEL
+     *************************************************************************/
+    const carouselScene = document.getElementById('carouselScene');
+    const carouselRing = document.getElementById('carouselRing');
+    let currentAngle = 0;
+    let isAutoSpinning = true;
+    let isHovered = false;
+    let isDragging = false;
+    let dragStartX = 0;
+    let dragStartAngle = 0;
+    let dragMoved = false;
+
+    function getRadius(count) {
+      const isMobile = window.innerWidth < 640;
+      const cardW = isMobile ? 148 : 202;
+      const computed = Math.round((cardW / 2) / Math.tan(Math.PI / Math.max(count, 4))) + (isMobile ? 42 : 70);
+      return Math.max(isMobile ? 220 : 320, Math.min(computed, isMobile ? 380 : 540));
+    }
+
+    function renderCarousel() {
+      carouselRing.innerHTML = '';
+      const count = photos.length;
+      const radius = getRadius(count);
+      const step = 360 / count;
+
+      photos.forEach((photo, idx) => {
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.className = 'carousel-item focus:outline-none cursor-pointer';
+        card.style.transform = `rotateY(${idx * step}deg) translateZ(${radius}px)`;
+        card.setAttribute('aria-label', `View ${photo.title}`);
+
+        const img = document.createElement('img');
+        img.src = photo.src;
+        img.alt = photo.title;
+        card.appendChild(img);
+
+        card.addEventListener('click', (e) => {
+          if (dragMoved) {
+            e.preventDefault();
+            return;
+          }
+          openLightbox(photo);
+        });
+
+        carouselRing.appendChild(card);
+      });
+
+      document.getElementById('photoCountLabel').textContent = count;
+      document.getElementById('managerCount').textContent = count;
+      applyCarouselTransform();
+    }
+
+    function applyCarouselTransform() {
+      carouselRing.style.transform = `rotateY(${currentAngle}deg)`;
+    }
+
+    function spinLoop() {
+      if (isAutoSpinning && !isHovered && !isDragging) {
+        currentAngle -= 0.18;
+        applyCarouselTransform();
+      }
+      requestAnimationFrame(spinLoop);
+    }
+
+    carouselScene.addEventListener('mouseenter', () => { isHovered = true; });
+    carouselScene.addEventListener('mouseleave', () => { isHovered = false; });
+
+    carouselScene.addEventListener('pointerdown', (e) => {
+      isDragging = true;
+      dragMoved = false;
+      dragStartX = e.clientX;
+      dragStartAngle = currentAngle;
+    });
+
+    window.addEventListener('pointermove', (e) => {
+      if (!isDragging) return;
+      const dx = e.clientX - dragStartX;
+      if (Math.abs(dx) > 6) dragMoved = true;
+      currentAngle = dragStartAngle + dx * 0.35;
+      applyCarouselTransform();
+    });
+
+    window.addEventListener('pointerup', () => {
+      if (!isDragging) return;
+      isDragging = false;
+      setTimeout(() => { dragMoved = false; }, 60);
+    });
+
+    document.getElementById('prevSlideBtn').addEventListener('click', () => {
+      currentAngle += 360 / photos.length;
+      applyCarouselTransform();
+    });
+    document.getElementById('nextSlideBtn').addEventListener('click', () => {
+      currentAngle -= 360 / photos.length;
+      applyCarouselTransform();
+    });
+    document.getElementById('toggleSpinBtn').addEventListener('click', (e) => {
+      isAutoSpinning = !isAutoSpinning;
+      e.target.textContent = isAutoSpinning ? 'Pause Rotation' : 'Resume Rotation';
+    });
+
+    window.addEventListener('resize', renderCarousel);
+
+    /*************************************************************************
+     * 8. LIGHTBOX MODAL
+     *************************************************************************/
+    const lightboxModal = document.getElementById('lightboxModal');
+    function openLightbox(photo) {
+      document.getElementById('lightboxImg').src = photo.src;
+      document.getElementById('lightboxDate').textContent = photo.date || 'Treasured Memory';
+      document.getElementById('lightboxTitle').textContent = photo.title || 'Us';
+      document.getElementById('lightboxCaption').textContent = photo.caption || '';
+      lightboxModal.classList.remove('hidden');
+      lightboxModal.classList.add('flex');
+    }
+    function closeLightbox() {
+      lightboxModal.classList.add('hidden');
+      lightboxModal.classList.remove('flex');
+    }
+    document.getElementById('closeLightboxBtn').addEventListener('click', closeLightbox);
+    lightboxModal.addEventListener('click', (e) => {
+      if (e.target === lightboxModal) closeLightbox();
+    });
+
+    /*************************************************************************
+     * 9. PHOTO MANAGER & CUSTOMIZATION DRAWER
+     *************************************************************************/
+    const managerModal = document.getElementById('managerModal');
+    function renderManagerList() {
+      const list = document.getElementById('photoManagerList');
+      list.innerHTML = '';
+      photos.forEach((p, idx) => {
+        const row = document.createElement('div');
+        row.className = 'flex items-center gap-3 p-2 rounded-xl bg-white/5 border border-rosegold/20';
+        row.innerHTML = `
+          <img src="${p.src}" alt="${p.title}" class="w-11 h-11 rounded-lg object-cover border border-rosegold/40 shrink-0" />
+          <div class="flex-1 min-w-0">
+            <input data-idx="${idx}" class="title-edit w-full bg-transparent text-xs font-semibold text-blush focus:outline-none border-b border-transparent focus:border-champagne truncate" value="${p.title.replace(/"/g, '&quot;')}" />
+            <p class="text-[10px] text-rosegold/80 truncate">${p.date}</p>
+          </div>
+          <button data-del="${idx}" type="button" class="text-xs text-pink-300 hover:text-white px-2 py-1 cursor-pointer" title="Remove">✕</button>
+        `;
+        list.appendChild(row);
+      });
+
+      list.querySelectorAll('.title-edit').forEach(inp => {
+        inp.addEventListener('change', (e) => {
+          const i = Number(e.target.dataset.idx);
+          photos[i].title = e.target.value.trim() || `Memory ${i + 1}`;
+          renderCarousel();
+        });
+      });
+
+      list.querySelectorAll('[data-del]').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          if (photos.length <= 4) {
+            showToast('Keep at least 4 photos for the 3D ring ✨');
+            return;
+          }
+          const i = Number(e.target.dataset.del);
+          photos.splice(i, 1);
+          renderCarousel();
+          renderManagerList();
+        });
+      });
+    }
+
+    document.getElementById('openManagerBtn').addEventListener('click', () => {
+      renderManagerList();
+      managerModal.classList.remove('hidden');
+      managerModal.classList.add('flex');
+    });
+    document.getElementById('closeManagerBtn').addEventListener('click', () => {
+      managerModal.classList.add('hidden');
+      managerModal.classList.remove('flex');
+    });
+    managerModal.addEventListener('click', (e) => {
+      if (e.target === managerModal) {
+        managerModal.classList.add('hidden');
+        managerModal.classList.remove('flex');
+      }
+    });
+
+    document.getElementById('nicknameInput').addEventListener('input', (e) => {
+      const name = e.target.value.trim() || 'My Love';
+      ['headerNickname', 'heroNickname', 'letterNickname', 'footerNickname'].forEach(id => {
+        document.getElementById(id).textContent = name;
+      });
+    });
+
+    document.getElementById('startDateInput').addEventListener('change', (e) => {
+      if (e.target.value) {
+        startDateStr = e.target.value;
+        updateCounter();
+        showToast('Anniversary counter updated 💖');
+      }
+    });
+
+    document.getElementById('photoUploadInput').addEventListener('change', (e) => {
+      const files = Array.from(e.target.files || []);
+      if (!files.length) return;
+      const selected = files.slice(0, 15).map((file, i) => ({
+        title: file.name.replace(/\.[^/.]+$/, '').slice(0, 24) || `Our Memory ${i + 1}`,
+        date: `Uploaded Photo ${i + 1}`,
+        caption: 'A precious moment captured together.',
+        src: URL.createObjectURL(file)
+      }));
+      photos = selected;
+      renderCarousel();
+      renderManagerList();
+      launchCelebrationBurst();
+      showToast(`Loaded ${selected.length} photo${selected.length > 1 ? 's' : ''} into the carousel! 🎉`);
+    });
+
+    document.getElementById('resetPhotosBtn').addEventListener('click', () => {
+      photos = defaultPhotos.map(p => ({ ...p }));
+      renderCarousel();
+      renderManagerList();
+      showToast('Restored default memory cards');
+    });
+
+    /*************************************************************************
+     * 10. LOVE LETTER ENVELOPE & CELEBRATE CTA
+     *************************************************************************/
+    const envelopeCard = document.getElementById('envelopeCard');
+    envelopeCard.addEventListener('click', () => {
+      const isOpen = envelopeCard.classList.toggle('open');
+      document.getElementById('envelopePrompt').textContent = isOpen
+        ? 'With All My Heart'
+        : 'สุขสันต์วันครบรอบสุขสันต์วันปีใหม่นะคับอ้วน';
+      if (isOpen) {
+        launchCelebrationBurst();
+      }
+    });
+
+    document.getElementById('celebrateBtn').addEventListener('click', () => {
+      launchCelebrationBurst();
+      document.getElementById('memories').scrollIntoView({ behavior: 'smooth' });
+    });
+
+    /*************************************************************************
+     * 11. GENTLE SYNTHESIZED MUSIC-BOX MELODY
+     *************************************************************************/
+    let audioCtx = null;
+    let musicInterval = null;
+    let isPlaying = false;
+    const melody = [523.25, 659.25, 783.99, 659.25, 587.33, 698.46, 880.00, 783.99, 523.25, 659.25, 783.99, 1046.50];
+    let noteIdx = 0;
+
+    function playChime(freq) {
+      if (!audioCtx) return;
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, now);
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.exponentialRampToValueAtTime(0.06, now + 0.04);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.8);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + 1.85);
+    }
+
+    document.getElementById('musicToggleBtn').addEventListener('click', () => {
+      if (!isPlaying) {
+        audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        isPlaying = true;
+        document.getElementById('musicLabel').textContent = 'Mute Music';
+        playChime(melody[noteIdx++ % melody.length]);
+        musicInterval = setInterval(() => playChime(melody[noteIdx++ % melody.length]), 900);
+        showToast('Playing gentle music-box melody 🎵');
+      } else {
+        isPlaying = false;
+        clearInterval(musicInterval);
+        document.getElementById('musicLabel').textContent = 'Play Music';
+        showToast('Music paused');
+      }
+    });
+
+    /*************************************************************************
+     * INITIALIZE ON LOAD
+     *************************************************************************/
+    window.addEventListener('load', () => {
+      initFloatingPetals();
+      initLoveHeart();
+      renderCarousel();
+      animateFX();
+      spinLoop();
+      setTimeout(() => launchFirework(canvas.width * 0.5, canvas.height * 0.28, 56), 500);
+    });
+  </script>
+</body>
+</html>
